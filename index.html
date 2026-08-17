@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday My Dear Bhuvana! 🎂✨</title>
+  <meta name="description" content="A magical, emotional and premium interactive birthday surprise website made with love for Bhuvana.">
+  <meta name="theme-color" content="#845ec2">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ======================================================== -->
+  <!-- 1. FULLSCREEN OPENING CURTAIN & SURPRISE ENTRANCE -->
+  <!-- ======================================================== -->
+  <div id="openingScreen" class="opening-screen" aria-label="Birthday Surprise Opening">
+    <div class="opening-particles" id="openingParticles"></div>
+    <div class="opening-content">
+      <div class="opening-badge">✨ A Special Surprise ✨</div>
+      <h1 class="opening-title" id="openingHeading">Hey Bhuvana <span class="heart-pulse">❤️</span></h1>
+      <p class="opening-subtitle" id="openingSubtext">I made something special for you...</p>
+      
+      <div class="opening-action">
+        <button id="btnOpenSurprise" class="btn-glow-opening" aria-label="Open Your Birthday Surprise">
+          <span class="btn-icon">✨</span>
+          <span class="btn-text">✨ Open Your Birthday Surprise ✨</span>
+          <span class="btn-icon">✨</span>
+          <div class="btn-glow-ring"></div>
+        </button>
+      </div>
+
+      <p class="opening-tip">💡 Turn on your audio for the best magical experience 🎵</p>
+    </div>
+  </div>
+
+  <!-- Background Ambient Particle Canvas -->
+  <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+
+  <!-- Cursor Sparkle Trail Container -->
+  <div id="cursorTrail" class="cursor-trail-container"></div>
+
+  <!-- ======================================================== -->
+  <!-- 2. FLOATING NAVIGATION BAR -->
+  <!-- ======================================================== -->
+  <header class="navbar-wrapper">
+    <nav class="glass-navbar" aria-label="Main Navigation">
+      <div class="nav-brand" id="navSecretTrigger" title="Click me for a secret!">
+        <span class="brand-icon pulse">👑</span>
+        <span class="brand-text">Happy Birthday <span class="dynamic-sister-name bhuvana-special-glow">Bhuvana</span> ❤️</span>
+        <span class="secret-counter-badge" id="secretCounterBadge" title="Secret click counter">❤️</span>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="nav-link active"><i data-lucide="home"></i> Home</a></li>
+        <li><a href="#message" class="nav-link"><i data-lucide="mail"></i> Message</a></li>
+        <li><a href="#cake" class="nav-link"><i data-lucide="cake"></i> Make a Wish</a></li>
+        <li><a href="#surprise" class="nav-link"><i data-lucide="gift"></i> Surprise</a></li>
+        <li><a href="#memories" class="nav-link"><i data-lucide="image"></i> Memories</a></li>
+        <li><a href="#video" class="nav-link"><i data-lucide="video"></i> Video</a></li>
+        <li><a href="#timeline" class="nav-link"><i data-lucide="compass"></i> Journey</a></li>
+        <li><a href="#reasons" class="nav-link"><i data-lucide="heart"></i> Why Special</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="navMusicToggle" class="btn-music-toggle" aria-label="Toggle Background Music" title="Toggle Music">
+          <span class="music-wave" id="musicWave">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="music-label" id="musicLabel">Music ON</span>
+        </button>
+
+        <button id="hamburgerBtn" class="hamburger-btn" aria-label="Toggle Mobile Navigation Menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-header">
+      <div class="drawer-title">✨ Birthday Menu ✨</div>
+      <button id="drawerCloseBtn" class="drawer-close-btn" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="#hero" class="mobile-link"><i data-lucide="home"></i> Home</a></li>
+      <li><a href="#message" class="mobile-link"><i data-lucide="mail"></i> Birthday Letter</a></li>
+      <li><a href="#cake" class="mobile-link"><i data-lucide="cake"></i> Birthday Cake &amp; Wish</a></li>
+      <li><a href="#surprise" class="mobile-link"><i data-lucide="gift"></i> Gift Surprise</a></li>
+      <li><a href="#memories" class="mobile-link"><i data-lucide="image"></i> Photo Memories</a></li>
+      <li><a href="#video" class="mobile-link"><i data-lucide="video"></i> Birthday Video</a></li>
+      <li><a href="#timeline" class="mobile-link"><i data-lucide="compass"></i> Sibling Timeline</a></li>
+      <li><a href="#reasons" class="mobile-link"><i data-lucide="heart"></i> Reasons You're Special</a></li>
+      <li><a href="#countdown" class="mobile-link"><i data-lucide="clock"></i> Birthday Countdown</a></li>
+      <li><a href="#finale" class="mobile-link"><i data-lucide="sparkles"></i> Grand Finale</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- ======================================================== -->
+    <!-- 3. HERO BIRTHDAY SECTION -->
+    <!-- ======================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-container">
+        
+        <div class="hero-badge-wrapper animate-fade-in">
+          <div class="glowing-pill">
+            <span class="sparkle-spin">✨</span> It's Your Special Celebration Day! <span class="sparkle-spin">✨</span>
+          </div>
+        </div>
+
+        <h1 class="hero-title animate-title">
+          Happy Birthday My Dear <span class="bhuvana-name-special dynamic-sister-name">Bhuvana</span>! <span class="emoji-bounce">🎂❤️</span>
+        </h1>
+
+        <p class="hero-subtitle animate-sub">
+          To the most amazing sister in my life... Today is dedicated entirely to celebrating you, your endless smile, and all the joy you bring to the world! <br>
+          <span style="display: inline-block; margin-top: 12px; color: var(--gold); font-family: var(--font-script); font-size: 1.6rem; text-shadow: 0 0 15px rgba(255, 209, 102, 0.4);">"May your smile always shine brighter than the stars. ✨"</span>
+        </p>
+
+        <!-- Floating Interactive Cake Feature in Hero -->
+        <div class="hero-cake-preview animate-scale">
+          <div class="floating-bubble bubble-1">💖</div>
+          <div class="floating-bubble bubble-2">🎉</div>
+          <div class="floating-bubble bubble-3">👑</div>
+          <div class="floating-bubble bubble-4">✨</div>
+          
+          <div class="hero-illustration-card glass-card">
+            <div class="cake-icon-wrapper">
+              <div class="hero-cake-visual">🎂</div>
+              <div class="cake-sparkle-aura"></div>
+            </div>
+            <div class="hero-card-meta">
+              <span class="tag">#1 Sister In The Entire Universe</span>
+              <p class="meta-desc">Pure love, happiness &amp; unforgettable memories</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Action Buttons -->
+        <div class="hero-cta-group animate-cta">
+          <a href="#surprise" class="btn-primary-glow">
+            <i data-lucide="gift"></i>
+            <span>🎁 Open My Gift</span>
+          </a>
+          <a href="#memories" class="btn-secondary-glass">
+            <i data-lucide="camera"></i>
+            <span>📸 Our Memories</span>
+          </a>
+          <a href="#message" class="btn-outline-glow">
+            <i data-lucide="heart"></i>
+            <span>💌 Read Letter</span>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="scroll-indicator">
+        <span class="scroll-text">Scroll Down For Magic</span>
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 4. COUNTDOWN TIMER SECTION -->
+    <!-- ======================================================== -->
+    <section id="countdown" class="countdown-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">⏳ The Big Day</span>
+          <h2 class="section-title">Counting Down To Your Special Day <span class="title-emoji">🎂</span></h2>
+          <p class="section-desc">Every single second brings us closer to celebrating the greatest person ever!</p>
+        </div>
+
+        <div class="countdown-card-wrapper glass-card">
+          <div class="countdown-grid" id="countdownGrid">
+            <div class="countdown-item">
+              <div class="count-box"><span id="countDays">00</span></div>
+              <span class="count-label">Days</span>
+            </div>
+            <div class="count-separator">:</div>
+            <div class="countdown-item">
+              <div class="count-box"><span id="countHours">00</span></div>
+              <span class="count-label">Hours</span>
+            </div>
+            <div class="count-separator">:</div>
+            <div class="countdown-item">
+              <div class="count-box"><span id="countMinutes">00</span></div>
+              <span class="count-label">Minutes</span>
+            </div>
+            <div class="count-separator">:</div>
+            <div class="countdown-item">
+              <div class="count-box"><span id="countSeconds">00</span></div>
+              <span class="count-label">Seconds</span>
+            </div>
+          </div>
+
+          <div id="birthdayTodayBanner" class="birthday-today-banner hidden">
+            🎉 💖 TODAY IS THE DAY! HAPPY BIRTHDAY, BHUVANA! 💖 🎉
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 5. EMOTIONAL BIRTHDAY MESSAGE (LETTER) -->
+    <!-- ======================================================== -->
+    <section id="message" class="message-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">💌 Straight From The Heart</span>
+          <h2 class="section-title">A Little Message For You <span class="title-emoji">💌</span></h2>
+          <p class="section-desc">Take a quiet moment to read what you mean to me...</p>
+        </div>
+
+        <div class="letter-container">
+          <div class="letter-card glass-card-letter">
+            <div class="wax-seal">
+              <span>❤️</span>
+            </div>
+            
+            <div class="letter-ribbon">Special Sister Edition for Bhuvana ❤️</div>
+
+            <div class="letter-content" id="letterTextContainer">
+              <p class="letter-salutation">Dear <span class="dynamic-sister-name">Bhuvana</span> ❤️,</p>
+              
+              <p class="letter-p line-1">
+                You are not just my sister, you are one of the most special people in my life.
+              </p>
+              
+              <p class="letter-p line-2">
+                Thank you for all the laughs, fights, memories, support and beautiful moments we have shared together.
+              </p>
+              
+              <p class="letter-p line-3">
+                No matter how much we grow, you will always have a special place in my heart.
+              </p>
+              
+              <p class="letter-p line-4">
+                I hope this birthday brings you endless happiness, beautiful memories and everything you wish for.
+              </p>
+              
+              <p class="letter-p line-5">
+                Keep smiling, keep shining and always be the amazing person you are.
+              </p>
+              
+              <div class="letter-celebrate">
+                <p class="letter-wish">Happy Birthday once again! 🎂🎉❤️</p>
+                <p class="letter-closing">Love you always! 💕</p>
+              </div>
+            </div>
+
+            <div class="letter-footer-actions">
+              <button id="btnHeartBurst" class="btn-heart-burst" title="Send a heart">
+                <span>Send Love</span> <span class="burst-icon">💖</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 6. INTERACTIVE BIRTHDAY CAKE (MAKE A WISH) -->
+    <!-- ======================================================== -->
+    <section id="cake" class="cake-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">🕯️ Time To Wish</span>
+          <h2 class="section-title">Make a Wish! <span class="title-emoji">✨</span></h2>
+          <p class="section-desc">Close your eyes, think of your sweetest dream, and blow out the candles!</p>
+        </div>
+
+        <div class="cake-interactive-box glass-card text-center">
+          <div class="cake-stage" id="cakeStage">
+            
+            <!-- 3D Layered Birthday Cake Structure -->
+            <div class="interactive-cake" id="interactiveCake" title="Click the cake or candles to blow them out!">
+              <!-- Cake Candles Layer -->
+              <div class="candles-wrapper">
+                <div class="candle candle-1">
+                  <div class="flame" id="flame1"></div>
+                  <div class="smoke" id="smoke1"></div>
+                  <div class="wick"></div>
+                  <div class="candle-body stripe-pink"></div>
+                </div>
+                <div class="candle candle-2">
+                  <div class="flame" id="flame2"></div>
+                  <div class="smoke" id="smoke2"></div>
+                  <div class="wick"></div>
+                  <div class="candle-body stripe-gold"></div>
+                </div>
+                <div class="candle candle-3">
+                  <div class="flame" id="flame3"></div>
+                  <div class="smoke" id="smoke3"></div>
+                  <div class="wick"></div>
+                  <div class="candle-body stripe-purple"></div>
+                </div>
+              </div>
+
+              <!-- Top Frosting & Cake Tier 1 -->
+              <div class="cake-tier tier-top">
+                <div class="frosting-dripping"></div>
+                <div class="tier-cherries">
+                  <span>🍒</span><span>🍓</span><span>🍒</span>
+                </div>
+              </div>
+
+              <!-- Middle Cake Tier 2 -->
+              <div class="cake-tier tier-middle">
+                <div class="cream-layer"></div>
+                <div class="tier-pearls"></div>
+              </div>
+
+              <!-- Bottom Cake Tier 3 -->
+              <div class="cake-tier tier-bottom">
+                <div class="cake-decorations">
+                  <span class="decor-flower">🌸</span>
+                  <span class="decor-text">Happy Birthday</span>
+                  <span class="decor-flower">🌸</span>
+                </div>
+              </div>
+
+              <!-- Cake Plate Base -->
+              <div class="cake-plate"></div>
+            </div>
+
+          </div>
+
+          <!-- Wish Status & Controls -->
+          <div class="wish-controls">
+            <div id="wishStatusMessage" class="wish-status-banner">
+              <span class="wish-prompt">✨ Click the cake or tap the button below to blow the candles! ✨</span>
+            </div>
+
+            <div class="cake-btn-actions">
+              <button id="btnBlowCandles" class="btn-primary-glow btn-blow">
+                <span>🌬️ Blow The Candles</span>
+              </button>
+              <button id="btnRelightCandles" class="btn-secondary-glass btn-relight hidden">
+                <span>🕯️ Light Candles Again</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 7. SURPRISE GIFT BOX -->
+    <!-- ======================================================== -->
+    <section id="surprise" class="surprise-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">🎁 Special Delivery</span>
+          <h2 class="section-title">There is one more surprise for you... <span class="title-emoji">🎁</span></h2>
+          <p class="section-desc">A customized gift wrapped with sibling love just for you!</p>
+        </div>
+
+        <div class="gift-showcase-box glass-card text-center">
+          
+          <div class="gift-3d-wrapper" id="gift3dWrapper">
+            <!-- 3D Gift Box Animation Structure -->
+            <div class="gift-box-container" id="giftBoxContainer">
+              <div class="gift-sparkles-bg"></div>
+
+              <!-- Gift Lid with Ribbon Bow -->
+              <div class="gift-lid" id="giftLid">
+                <div class="ribbon-bow">
+                  <div class="bow-left"></div>
+                  <div class="bow-right"></div>
+                  <div class="bow-center"></div>
+                </div>
+                <div class="lid-top"></div>
+              </div>
+
+              <!-- Gift Main Body -->
+              <div class="gift-base">
+                <div class="ribbon-vertical"></div>
+                <div class="ribbon-horizontal"></div>
+              </div>
+            </div>
+
+            <!-- Revealed Surprise inside the box -->
+            <div class="gift-revealed-content hidden" id="giftRevealed">
+              <div class="crown-medal-wrapper animate-pop">
+                <div class="royal-crown">👑</div>
+                <div class="medal-ribbon">⭐ #1 BEST SISTER ⭐</div>
+              </div>
+
+              <h3 class="revealed-heading">You are the best sister ever, Bhuvana! <span class="heart-pulse">❤️👑</span></h3>
+              <p class="revealed-subtext">
+                Certified &amp; Awarded for: Infinite patience, unmatched humor, best advice, and being the world's most wonderful sister!
+              </p>
+              <div class="gift-badge-group">
+                <span class="gift-pill">✨ Lifetime Best Friend</span>
+                <span class="gift-pill">🌸 Unlimited Sister Hugs</span>
+                <span class="gift-pill">🧁 Always In My Corner</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gift-actions">
+            <button id="btnOpenGift" class="btn-primary-glow btn-gift-open">
+              <i data-lucide="gift"></i>
+              <span>Open Gift 🎁</span>
+            </button>
+            <button id="btnCloseGift" class="btn-secondary-glass btn-gift-reset hidden">
+              <span>Wrap Gift Back 🎀</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 8. SISTER PHOTO GALLERY & LIGHTBOX -->
+    <!-- ======================================================== -->
+    <section id="memories" class="gallery-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">📸 Cherished Times</span>
+          <h2 class="section-title">Beautiful Memories With You <span class="title-emoji">❤️</span></h2>
+          <p class="section-desc">Click any photo to open in a full-screen romantic lightbox gallery!</p>
+        </div>
+
+        <!-- Photo Grid (Masonry responsive layout) -->
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Dynamically populated from JS config, with fallback items -->
+          <div class="gallery-card glass-card" data-index="0">
+            <div class="gallery-img-wrapper">
+              <img src="images/bhuvi_1.png" alt="You The Good Heart Person" class="gallery-img" loading="lazy">
+              <div class="gallery-overlay">
+                <span class="overlay-icon"><i data-lucide="zoom-in"></i></span>
+                <span class="overlay-text">View Photo</span>
+              </div>
+            </div>
+            <div class="gallery-info">
+              <h4 class="gallery-caption memory-caption">You The Good Heart Person ❤️</h4>
+              <p class="gallery-date">Cherished Memory #1</p>
+            </div>
+          </div>
+
+          <div class="gallery-card glass-card" data-index="1">
+            <div class="gallery-img-wrapper">
+              <img src="images/bhuvi_2.png" alt="Your Eye & Smile is Very Cute" class="gallery-img" loading="lazy">
+              <div class="gallery-overlay">
+                <span class="overlay-icon"><i data-lucide="zoom-in"></i></span>
+                <span class="overlay-text">View Photo</span>
+              </div>
+            </div>
+            <div class="gallery-info">
+              <h4 class="gallery-caption memory-caption">Your Eye &amp; Smile is Very Cute 😊❤️</h4>
+              <p class="gallery-date">Cherished Memory #2</p>
+            </div>
+          </div>
+
+          <div class="gallery-card glass-card" data-index="2">
+            <div class="gallery-img-wrapper">
+              <img src="images/bhuvi_3.png" alt="Your Look Very Beautiful" class="gallery-img" loading="lazy">
+              <div class="gallery-overlay">
+                <span class="overlay-icon"><i data-lucide="zoom-in"></i></span>
+                <span class="overlay-text">View Photo</span>
+              </div>
+            </div>
+            <div class="gallery-info">
+              <h4 class="gallery-caption memory-caption">Your Look Very Beautiful ✨❤️</h4>
+              <p class="gallery-date">Cherished Memory #3</p>
+            </div>
+          </div>
+
+          <div class="gallery-card glass-card" data-index="3">
+            <div class="gallery-img-wrapper">
+              <img src="images/bhuvi_4.png" alt="Good Sister For Me" class="gallery-img" loading="lazy">
+              <div class="gallery-overlay">
+                <span class="overlay-icon"><i data-lucide="zoom-in"></i></span>
+                <span class="overlay-text">View Photo</span>
+              </div>
+            </div>
+            <div class="gallery-info">
+              <h4 class="gallery-caption memory-caption">Good Sister For Me 🥰❤️</h4>
+              <p class="gallery-date">Cherished Memory #4</p>
+            </div>
+          </div>
+
+          <div class="gallery-card glass-card" data-index="4">
+            <div class="gallery-img-wrapper">
+              <img src="images/bhuvi_5.png" alt="May your Dream Come True" class="gallery-img" loading="lazy">
+              <div class="gallery-overlay">
+                <span class="overlay-icon"><i data-lucide="zoom-in"></i></span>
+                <span class="overlay-text">View Photo</span>
+              </div>
+            </div>
+            <div class="gallery-info">
+              <h4 class="gallery-caption memory-caption">May your Dream Come True ✨🤍</h4>
+              <p class="gallery-date">Cherished Memory #5</p>
+            </div>
+          </div>
+
+          <div class="gallery-card glass-card" data-index="5">
+            <div class="gallery-img-wrapper">
+              <img src="images/bhuvi_6.png" alt="You Are My Unexpected Gift" class="gallery-img" loading="lazy">
+              <div class="gallery-overlay">
+                <span class="overlay-icon"><i data-lucide="zoom-in"></i></span>
+                <span class="overlay-text">View Photo</span>
+              </div>
+            </div>
+            <div class="gallery-info">
+              <h4 class="gallery-caption memory-caption">You Are My Unexpected Gift 🎁❤️</h4>
+              <p class="gallery-date">Cherished Memory #6</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FULLSCREEN PHOTO LIGHTBOX MODAL -->
+    <div id="photoLightbox" class="lightbox-modal" aria-hidden="true">
+      <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+      
+      <div class="lightbox-container">
+        <button class="lightbox-btn-close" id="lightboxCloseBtn" aria-label="Close Lightbox">&times;</button>
+        
+        <div class="lightbox-media-wrapper">
+          <img src="" alt="" id="lightboxImg" class="lightbox-img">
+        </div>
+
+        <div class="lightbox-footer">
+          <div class="lightbox-meta">
+            <h3 id="lightboxTitle" class="lightbox-title">Photo Title</h3>
+            <p id="lightboxDesc" class="lightbox-desc">Photo Description</p>
+          </div>
+
+          <div class="lightbox-controls">
+            <button id="lightboxPrevBtn" class="lightbox-nav-btn" aria-label="Previous Photo">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <button id="lightboxHeartBtn" class="lightbox-heart-btn" title="Love this memory">
+              ❤️ <span id="lightboxHeartCount">0</span>
+            </button>
+            <button id="lightboxNextBtn" class="lightbox-nav-btn" aria-label="Next Photo">
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- 8.5. A SPECIAL BIRTHDAY VIDEO FOR BHUVANA -->
+    <!-- ======================================================== -->
+    <section id="video" class="video-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">🎬 Special Cinema Surprise</span>
+          <h2 class="section-title">🎬 A Special Video For Bhuvana ❤️</h2>
+          <p class="section-desc">"A little video made with lots of love..."</p>
+        </div>
+
+        <div class="video-card-container glass-card" id="videoCard">
+          <div class="video-player-wrapper" id="videoWrapper">
+            
+            <!-- Video Overlay (Before Playback) -->
+            <div class="video-overlay" id="videoOverlay">
+              <div class="video-overlay-badge">🎁 Special Sister Surprise</div>
+              <h3 class="video-overlay-title">🎁 A Special Surprise For You</h3>
+              <p class="video-overlay-sub">A cinematic collection of love, memories, and birthday wishes recorded just for you.</p>
+              <button id="btnPlayVideo" class="btn-play-video" aria-label="Play Your Video">
+                <span>▶ Play Your Video</span>
+              </button>
+            </div>
+
+            <!-- Fallback Container if Video File Not Yet Placed -->
+            <div class="video-fallback-box hidden" id="videoFallback">
+              <div class="video-fallback-icon">🎬💖</div>
+              <h3 class="video-fallback-text">Your special video will appear here soon 🎬❤️</h3>
+              <p class="video-fallback-hint">
+                Place your video file inside <code>/video/bhuvi_video.mp4</code> to watch your personalized birthday movie!
+              </p>
+            </div>
+
+            <!-- HTML5 Video Player -->
+            <video id="birthdayVideo" class="video-element birthday-video" controls preload="metadata">
+              <source src="video/bhuvi_video.mp4" type="video/mp4">
+              <source src="/video/bhuvi_video.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+          </div>
+
+          <!-- Video Finished Celebration Banner (Revealed on 'ended') -->
+          <div id="videoCelebration" class="video-celebration-banner hidden">
+            <h3 class="video-celebration-title">Hope you loved this little surprise, Bhuvana! ❤️🥰</h3>
+            <p class="video-celebration-sub">There's still more love and memories waiting below...</p>
+            <button id="btnContinueSurprise" class="btn-primary-glow">
+              <span>🎁 Continue The Surprise</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 9. SIBLING MEMORY TIMELINE -->
+    <!-- ======================================================== -->
+    <section id="timeline" class="timeline-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">🌱 Through The Years</span>
+          <h2 class="section-title">Our Story &amp; Journey Together <span class="title-emoji">✨</span></h2>
+          <p class="section-desc">From childhood mischief to lifelong support, every chapter is a treasure.</p>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-center-line"></div>
+
+          <!-- Timeline Item 1 -->
+          <div class="timeline-item timeline-left scroll-reveal">
+            <div class="timeline-node">
+              <span>🌸</span>
+            </div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-badge">Chapter 1</div>
+              <h3 class="timeline-title">🌸 The Beginning</h3>
+              <p class="timeline-text">
+                "Our story started with countless little memories, growing up together, sharing toys, and discovering the world side by side."
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="timeline-item timeline-right scroll-reveal">
+            <div class="timeline-node">
+              <span>😂</span>
+            </div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-badge">Chapter 2</div>
+              <h3 class="timeline-title">😂 Crazy Moments</h3>
+              <p class="timeline-text">
+                "All our silly fights, funny inside jokes, teasing, and uncontrollable laughing fits over the most ridiculous little things."
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 3 -->
+          <div class="timeline-item timeline-left scroll-reveal">
+            <div class="timeline-node">
+              <span>❤️</span>
+            </div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-badge">Chapter 3</div>
+              <h3 class="timeline-title">❤️ Best Memories</h3>
+              <p class="timeline-text">
+                "The quiet comfort of knowing someone understands you without saying a word. The milestones, celebrations, and unconditional support."
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 4 -->
+          <div class="timeline-item timeline-right scroll-reveal">
+            <div class="timeline-node">
+              <span>✨</span>
+            </div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-badge">Chapter 4</div>
+              <h3 class="timeline-title">✨ Forever</h3>
+              <p class="timeline-text">
+                "No matter where life takes us, how old we get, or what distance stands between us, we will always be siblings and best friends for life."
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 10. REASONS YOU'RE SPECIAL (3D INTERACTIVE CARDS) -->
+    <!-- ======================================================== -->
+    <section id="reasons" class="reasons-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">👑 Why You're Amazing</span>
+          <h2 class="section-title">Reasons You're So Special <span class="title-emoji">💖</span></h2>
+          <p class="section-desc">Just a few of the million reasons why having you as a sister is the greatest blessing!</p>
+        </div>
+
+        <div class="reasons-grid">
+          <!-- Card 1 -->
+          <div class="reason-card glass-card tilt-card">
+            <div class="reason-icon-wrapper heart-pulse">❤️</div>
+            <h3 class="reason-title">Always Caring</h3>
+            <p class="reason-desc">Your kind heart and warmth always make everyone around you feel protected, valued, and deeply loved.</p>
+            <div class="reason-glow"></div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="reason-card glass-card tilt-card">
+            <div class="reason-icon-wrapper emoji-bounce">😂</div>
+            <h3 class="reason-title">Always Funny</h3>
+            <p class="reason-desc">Your quick wit, funny expressions, and contagious laughter can brighten even the gloomiest of days.</p>
+            <div class="reason-glow"></div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="reason-card glass-card tilt-card">
+            <div class="reason-icon-wrapper sparkle-spin">🌟</div>
+            <h3 class="reason-title">Always Special</h3>
+            <p class="reason-desc">You possess a unique magical energy and elegance that turns every ordinary moment into something extraordinary.</p>
+            <div class="reason-glow"></div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="reason-card glass-card tilt-card">
+            <div class="reason-icon-wrapper">🤗</div>
+            <h3 class="reason-title">Always Supportive</h3>
+            <p class="reason-desc">My biggest cheerleader, my truth-teller, and the person who always believes in me even when I doubt myself.</p>
+            <div class="reason-glow"></div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="reason-card glass-card tilt-card">
+            <div class="reason-icon-wrapper crown-float">👑</div>
+            <h3 class="reason-title">One Of A Kind</h3>
+            <p class="reason-desc">In the whole wide universe, there is truly nobody like you. Irreplaceable, authentic, and genuinely golden.</p>
+            <div class="reason-glow"></div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="reason-card glass-card tilt-card">
+            <div class="reason-icon-wrapper heart-pulse">💖</div>
+            <h3 class="reason-title">Forever My Sister</h3>
+            <p class="reason-desc">A connection forged by destiny and nurtured with unconditional love that will stand strong for all eternity.</p>
+            <div class="reason-glow"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 11. CINEMATIC FINAL SURPRISE & FIREWORKS SECTION -->
+    <!-- ======================================================== -->
+    <section id="finale" class="finale-section">
+      <canvas id="fireworksCanvas" class="fireworks-canvas"></canvas>
+
+      <div class="container finale-container text-center">
+        
+        <div class="finale-reveal-step step-1" id="finaleStep1">
+          <span class="finale-badge">✨ Grand Finale ✨</span>
+          <h2 class="finale-text-reveal">One Last Thing... <span class="heart-pulse">❤️</span></h2>
+        </div>
+
+        <div class="finale-reveal-step step-2" id="finaleStep2">
+          <h1 class="finale-grand-title">
+            Happy Birthday, <span class="bhuvana-name-special dynamic-sister-name">Bhuvana!</span> 🎂🎉
+          </h1>
+        </div>
+
+        <div class="finale-reveal-step step-3" id="finaleStep3">
+          <p class="finale-blessing-quote">
+            "May your life always be filled with endless happiness, true love, boundless success, radiant health, and unforgettable beautiful memories."
+          </p>
+        </div>
+
+        <div class="finale-reveal-step step-4" id="finaleStep4">
+          <div class="finale-love-tag">
+            <span>Love You Forever</span> <span class="heart-beat">❤️</span>
+          </div>
+
+          <div class="finale-btn-group">
+            <button id="btnGrandConfetti" class="btn-primary-glow btn-fireworks">
+              <span>🎆 Launch Fireworks &amp; Confetti! 🎆</span>
+            </button>
+            <a href="#hero" class="btn-secondary-glass">
+              <span>⬆️ Relive Surprise From Top</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- 12. FLOATING MUSIC CONTROLLER (BOTTOM-RIGHT) -->
+  <!-- ======================================================== -->
+  <div class="floating-music-player" id="floatingMusicPlayer">
+    <button id="btnFloatingMusic" class="music-floating-btn" aria-label="Toggle Background Music">
+      <span class="music-note-icon">🎵</span>
+      <div class="equalizer-bars">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+    </button>
+    <div class="music-tooltip" id="musicTooltip">
+      <span class="tooltip-title">Aariro (BGM) 🎶</span>
+      <span class="tooltip-status" id="tooltipStatus">Click to Play / Pause</span>
+    </div>
+  </div>
+
+  <!-- Audio Element with Fallback Handler -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="music/Aariro.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ======================================================== -->
+  <!-- 13. EXTRA WOW FEATURE: 7-CLICKS SECRET UNLOCK MODAL -->
+  <!-- ======================================================== -->
+  <div id="secretModal" class="secret-modal" aria-hidden="true">
+    <div class="secret-modal-backdrop" id="secretModalBackdrop"></div>
+    <div class="secret-card glass-card">
+      <button class="secret-close-btn" id="secretCloseBtn">&times;</button>
+      
+      <div class="secret-badge">🔐 SECRET EASTER EGG UNLOCKED!</div>
+      <div class="secret-crown">👑 🏆 👑</div>
+      
+      <h2 class="secret-title">You Found The Secret! 😂❤️</h2>
+      
+      <div class="secret-message-box">
+        <p class="secret-quote">
+          "Congratulations, detective! By clicking 7 times, you have officially unlocked the VIP Sister Hall of Fame!"
+        </p>
+        <p class="secret-highlight">
+          🌟 You are officially certified as the <strong>WORLD'S BEST SISTER</strong>! 🌟
+        </p>
+        <p class="secret-clause">
+          <em>Perks include:</em> Free lifetime hugs, first bite of all treats, eternal loyalty, and zero complaints whenever you borrow clothes! 💕
+        </p>
+      </div>
+
+      <div class="secret-action">
+        <button id="btnSecretClaim" class="btn-primary-glow">
+          <span>💖 Claim Best Sister Trophy 💖</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- FOOTER -->
+  <!-- ======================================================== -->
+  <footer class="site-footer">
+    <div class="container text-center">
+      <p class="footer-made-with">
+        Crafted with all my love for Bhuvana <span class="heart-pulse">❤️</span> • Happy Birthday!
+      </p>
+      <p class="footer-hint">
+        Tip: You can customize name, birthday date &amp; music inside <code>js/script.js</code>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+</body>
+</html>

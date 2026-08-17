@@ -1,0 +1,21 @@
+{
+  "name": "sister-birthday-surprise",
+  "version": "1.0.0",
+  "description": "Magical, emotional, and interactive birthday website for sister",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y serve . -l 3000",
+    "start": "npx -y serve . -l 3000",
+    "serve": "npx -y serve ."
+  },
+  "keywords": [
+    "birthday",
+    "surprise",
+    "sister",
+    "interactive",
+    "confetti",
+    "animation"
+  ],
+  "author": "",
+  "license": "ISC"
+}
